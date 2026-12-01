@@ -1,0 +1,54 @@
+{
+  "manifestSchemaVersion": 1,
+  "project": {                                                                                                                               
+    "name": "Domino_Official_Clinical_Reporting_Hub_Extension",
+    "description": "Contains the app for the Clinical Reporting Hub Extension",                                                                        
+    "visibility": "Public",
+    "isRestricted": false
+  },
+  "app": {
+    "computeEnvironment": {
+      "type": "custom",
+      "customEnvironment": {
+        "name": "Clinical Reporting Hub Extension Compute Environment",
+        "dockerfilePath": "Dockerfile",
+        "baseImage": "python:3.13-slim-trixie",
+        "autoCompatibleWithDomino": false,
+        "visibility": "global",
+        "buildArgs": {
+          "EXTENSION_VERSION": "v1.0.0-provisional1"
+        }
+      }
+    },
+    "appName": "Domino Clinical Reporting Hub App",
+    "appDescription": "Clinical Reporting Hub to track and manage clinical deliverables",
+    "appVersionDescription": "Domino Clinical Reporting Hub 1.0.0",
+    "vanityUrl": "clinical-reporting-hub",
+    "entryPoint": "app_prod.sh",
+    "visibility": "authenticated",
+    "enableDeepLinking": true,
+    "discoverable": true,
+    "mountDatasets": true,
+    "mountNetAppVolumes": false,
+    "externalVolumeMounts": [],
+    "hardwareTierIdSuggestion": "small-k8s",
+    "autoscalingSpec": {
+      "enabled": false
+    }
+  },
+  "extension": {
+    "name": "Clinical Reporting Hub",
+    "description": "Clinical Reporting Hub to track and manage clinical deliverables",
+    "enabled": true,
+    "uiMountPointTypeConfigs": {
+      "projectSidebar": {
+        "enabled": true,
+        "allProjects": true,
+        "urlConfig": {
+          "route": null,
+          "contextualQueryParams": ["projectId"]
+        }
+      }
+    }
+  }
+}
