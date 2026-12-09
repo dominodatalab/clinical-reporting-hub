@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Runtime base-path detection: resolve relative URLs under whatever path
+         Domino serves the app from (an /apps/<id>/ proxy, or a notebook-session
+         proxy) by injecting a <base> tag before anything else loads. -->
+    <script>
+      (function () {
+        var pathname = window.location.pathname || '/'
+        var appsMatch = pathname.match(/^\/apps(?:-internal)?\/[a-z0-9._-]+/i)
+        var proxyMatch = pathname.match(/^\/notebookSession\/[^/]+\/proxy\/\d+/)
+        var basePath = '/'
+
+        if (appsMatch) {
+          basePath = appsMatch[0]
+        } else if (proxyMatch) {
+          basePath = proxyMatch[0]
+        }
+
+        if (!basePath.endsWith('/')) {
+          basePath += '/'
+        }
+
+        var baseEl = document.createElement('base')
+        baseEl.setAttribute('href', basePath)
+        document.head.appendChild(baseEl)
+      })()
+    </script>
+    <!-- Relative favicon so it works under the Domino proxy. -->
+    <link rel="icon" type="image/svg+xml" href="./domino-logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinical Reporting Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Loading / error / timeout harness — runs before the app modules load. -->
+    <script>
+      (function () {
+        var root = document.getElementById('root');
+        root.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:Inter,system-ui,sans-serif"><div style="text-align:center"><div style="width:40px;height:40px;border:3px solid #E0E0E0;border-top-color:#543FDE;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto"></div><p style="margin-top:16px;color:#65657B">Loading Clinical Reporting Hub…</p><p id="load-status" style="margin-top:8px;color:#8F8FA3;font-size:12px">Initializing…</p></div></div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>';
+
+        var statusEl = document.getElementById('load-status');
+        setTimeout(function () { if (statusEl && !window.__APP_LOADED__) statusEl.textContent = 'Loading modules…'; }, 1000);
+        setTimeout(function () { if (statusEl && !window.__APP_LOADED__) statusEl.textContent = 'Waiting for render…'; }, 5000);
+        setTimeout(function () { if (statusEl && !window.__APP_LOADED__) statusEl.textContent = 'Taking longer than expected…'; }, 10000);
+
+        window.onerror = function (msg, url) {
+          console.error('[ClinicalReportingHub] Global error:', msg, url);
+          root.innerHTML = '<div style="padding:20px;font-family:Inter,system-ui,sans-serif;max-width:600px;margin:40px auto"><h1 style="color:#C20A29;margin-bottom:16px">Failed to Load Application</h1><p style="margin-bottom:8px"><strong>Error:</strong> ' + msg + '</p><p style="color:#65657B;font-size:14px">URL: ' + (url || 'unknown') + '</p><button onclick="location.reload()" style="margin-top:16px;padding:8px 16px;background:#543FDE;color:white;border:none;border-radius:4px;cursor:pointer">Reload</button></div>';
+          return true;
+        };
+
+        window.__APP_LOAD_TIMEOUT__ = setTimeout(function () {
+          if (!window.__APP_LOADED__) {
+            console.error('[ClinicalReportingHub] Timeout — app did not render');
+            root.innerHTML = '<div style="padding:20px;font-family:Inter,system-ui,sans-serif;max-width:600px;margin:40px auto"><h1 style="color:#C20A29;margin-bottom:16px">Application Load Timeout</h1><p style="margin-bottom:16px">The application failed to initialize.</p><p style="color:#65657B;font-size:14px;margin-bottom:16px">URL: ' + window.location.href + '</p><button onclick="location.reload()" style="padding:8px 16px;background:#543FDE;color:white;border:none;border-radius:4px;cursor:pointer">Reload</button></div>';
+          }
+        }, 15000);
+      })();
+    </script>
+
+    <script type="module" src="./src/index.tsx"></script>
+  </body>
+</html>
