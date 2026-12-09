@@ -1,0 +1,893 @@
+/* ── Domino Design Tokens ─────────────────────────────── */
+/* Values mirror the Domino Design System (DDS) reference/system tokens; keep
+   them in sync with src/tokens.ts rather than hand-tuning hexes below. */
+:root {
+  --color-primary:            #543FDE;
+  --color-primary-hover:      #3B23D1;
+  --color-text-primary:       #2E2E38;
+  --color-text-secondary:     #65657B;
+  --color-text-muted:         #8F8FA3;
+  --color-text-disabled:      #BCBCC8;
+  --color-text-warning:       #665C0C;
+  --color-border:             #E0E0E0;
+  --color-border-divider:     #F5F5F5;
+  --color-border-brand:       #D1CBF6;
+  --color-border-brand-strong:#B2A8F0;
+  --color-bg-app:             #F5F5F5;
+  --color-bg-light:           #FAFAFA;
+  --color-bg-brand:           #F0EEFC;
+  --color-bg-success:         #EFFBF5;
+  --color-bg-danger:          #FEECEF;
+  --color-bg-warning:         #FDFBEB;
+  --radius-sm:                4px;
+  --radius-md:                8px;
+}
+
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, Lato, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--color-bg-app);
+  color: var(--color-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Top Nav ─────────────────────────────────────────── */
+
+/* ── Layout ──────────────────────────────────────────── */
+.app-layout {
+  display: flex;
+  height: calc(100vh - 48px);
+  overflow: hidden;
+}
+/* When Domino platform provides its own top bar, use full viewport height */
+.app-layout.app-layout-no-topnav {
+  height: 100vh;
+}
+
+.main-content-wrapper {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.main-content-wrapper > .global-filter-bar {
+  flex-shrink: 0;
+  margin: 16px 28px 0 28px;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px 28px;
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ── Page Header ─────────────────────────────────────── */
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2E2E38;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.page-header p {
+  font-size: 13px;
+  color: #65657B;
+}
+
+/* ── Stat Cards Row ──────────────────────────────────── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  padding: 12px 16px;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.stat-card-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8F8FA3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.stat-card-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2E2E38;
+  line-height: 1.1;
+}
+
+.stat-card-sub {
+  font-size: 12px;
+  color: #65657B;
+  margin-top: 4px;
+}
+
+.stat-card-value.success { color: #28A464; }
+.stat-card-value.warning { color: #CCB718; }
+.stat-card-value.danger  { color: #C20A29; }
+.stat-card-value.info    { color: #0070CC; }
+.stat-card-value.primary { color: #543FDE; }
+
+/* ── Section panels ──────────────────────────────────── */
+.panel {
+  background: #fff;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid #E0E0E0;
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: 500;
+  color: #8F8FA3;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.panel-body {
+  padding: 20px;
+}
+
+.chart-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-panel .panel-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.panel-body-flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Ensure antd table pagination stays inside the panel */
+.panel-body-flush .ant-table-pagination {
+  margin: 12px 16px !important;
+  flex-wrap: wrap;
+}
+
+/* ── Milestone Timeline ──────────────────────────────── */
+
+/* Milestone Legend */
+
+/* ── Findings Bar ────────────────────────────────────── */
+
+/* ── Chart Container ─────────────────────────────────── */
+
+/* ── Grid Layouts ────────────────────────────────────── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 1100px) {
+  .two-col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Approval list ───────────────────────────────────── */
+
+/* ── Empty state ─────────────────────────────────────── */
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+}
+
+.empty-state-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.3;
+}
+
+.empty-state-text {
+  font-size: 14px;
+  color: #8F8FA3;
+  margin-bottom: 4px;
+}
+
+.empty-state-sub {
+  font-size: 12px;
+  color: var(--color-text-disabled);
+}
+
+/* ── Loading ─────────────────────────────────────────── */
+
+/* ── Connection banner ───────────────────────────────── */
+
+/* ── Detail drawer overrides ─────────────────────────── */
+
+.detail-field {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--color-border-divider);
+}
+
+.detail-field-label {
+  color: #65657B;
+}
+
+.detail-field-value {
+  color: #2E2E38;
+  font-weight: 500;
+}
+
+/* ── QC Tracker: Stage Pipeline ──────────────────────── */
+
+/* ── QC Tracker: Status Flags ────────────────────────── */
+.status-flags-row {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.status-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 100px;
+  padding: 2px 8px;
+  line-height: 1.4;
+}
+
+.status-flag.blocked,
+.status-flag.open-findings {
+  background: var(--color-bg-danger);
+  color: #C20A29;
+  border: 1px solid rgba(194,10,41,0.2);
+}
+
+.status-flag.unassigned {
+  background: var(--color-bg-warning);
+  color: var(--color-text-warning);
+  border: 1px solid rgba(204,183,24,0.25);
+}
+
+.status-flag.approved {
+  background: var(--color-bg-success);
+  color: #28A464;
+  border: 1px solid rgba(40,164,100,0.2);
+}
+
+/* ── QC Tracker: Global Scope Filter Bar ─────────────── */
+.global-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 10px 40px 10px 16px; /* right padding reserves space for the absolute-positioned columns button */
+  background: #FAFAFA;
+  border: 1px solid #E0E0E0;
+  border-radius: 8px;
+  position: relative;
+}
+
+/* Stage segmented toggle */
+
+/* Multi-select Done footer */
+
+/* Views button */
+
+/* ── Team Metrics: Section Headers ──────────────────── */
+
+/* ── QC Tracker: Clickable Stat Cards ────────────────── */
+.stat-card-clickable {
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  flex: 1;
+}
+
+.stat-card-clickable:hover {
+  transform: translateY(-2px);
+  filter: brightness(0.97);
+}
+
+.stat-card-clickable:hover .stat-card {
+  box-shadow: 0 4px 12px rgba(84, 63, 222, 0.15);
+}
+
+.stat-card-active {
+  border-radius: 8px;
+  outline: 2px solid #543FDE;
+  outline-offset: -2px;
+}
+
+/* ── QC Tracker: Filter Bar ──────────────────────────── */
+
+/* ── QC Tracker: Bulk Action Bar ─────────────────────── */
+.bulk-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  background: var(--color-bg-brand);
+  border-bottom: 1px solid var(--color-border-brand-strong);
+}
+
+.bulk-action-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #543FDE;
+}
+
+/* ── QC Tracker: Expanded Row ────────────────────────── */
+/* #3: Use wider right column for attachments/findings */
+
+/* #4: Section dividers in right column for visual grouping */
+
+/* #7: Actionable empty states */
+
+/* #8: Stage timeline legend */
+
+/* Timeline */
+
+/* Findings & Approvals in expanded row */
+
+/* #9: Metadata section with clear label */
+
+/* ── Scope Bar Divider ─────────────────────────────── */
+
+/* ── Stage Popover ────────────────────────────────── */
+.stage-popover-overlay .ant-popover-inner {
+  padding: 0;
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.stage-popover {
+  width: 260px;
+  font-family: Inter, Lato, Helvetica Neue, Arial, sans-serif;
+}
+
+.stage-popover-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--color-border-divider);
+}
+
+.stage-popover-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.stage-popover-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2E2E38;
+  line-height: 1.3;
+}
+
+.stage-popover-status {
+  font-size: 11px;
+  color: #8F8FA3;
+  margin-top: 1px;
+}
+
+.stage-popover-evidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1px;
+  background: var(--color-border-divider);
+  margin: 0;
+}
+
+.stage-popover-card {
+  background: #fff;
+  padding: 10px 8px;
+  text-align: center;
+  transition: background 0.15s;
+}
+
+.stage-popover-card.clickable {
+  cursor: pointer;
+}
+
+.stage-popover-card.clickable:hover {
+  background: var(--color-bg-brand);
+}
+
+.stage-popover-card-value {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.stage-popover-card-label {
+  font-size: 9px;
+  color: #8F8FA3;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+
+.stage-popover-footer {
+  padding: 8px 16px 10px;
+  border-top: 1px solid var(--color-border-divider);
+  text-align: center;
+}
+
+.stage-popover-link {
+  font-size: 11px;
+  color: #543FDE;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.stage-popover-link:hover {
+  text-decoration: underline;
+}
+
+/* ── HTML Stage Pipeline (table Progress column) ──── */
+.stage-pipeline-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.stage-pipeline-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.stage-pip-item {
+  display: flex;
+  align-items: center;
+}
+
+.stage-pip-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+}
+
+.stage-pip-dot:hover {
+  transform: scale(1.4);
+  box-shadow: 0 0 0 3px rgba(84,63,222,0.18);
+}
+
+.stage-pip-dot.completed { background: #28A464; }
+.stage-pip-dot.active {
+  background: #543FDE;
+  animation: pip-pulse-purple 2s ease-in-out infinite;
+}
+.stage-pip-dot.active:hover { box-shadow: 0 0 0 4px rgba(84,63,222,0.35); }
+.stage-pip-dot.blocked {
+  background: #C20A29;
+  animation: pip-pulse-red 1.5s ease-in-out infinite;
+}
+.stage-pip-dot.blocked:hover { box-shadow: 0 0 0 4px rgba(194,10,41,0.35); }
+.stage-pip-dot.pending { background: transparent; border: 2px solid var(--color-text-disabled); }
+
+@keyframes pip-pulse-purple {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(84,63,222,0.35); }
+  50% { box-shadow: 0 0 0 4px rgba(84,63,222,0.12); }
+}
+@keyframes pip-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(194,10,41,0.3); }
+  50% { box-shadow: 0 0 0 4px rgba(194,10,41,0.12); }
+}
+
+.stage-pip-line {
+  width: 8px;
+  height: 2px;
+  flex-shrink: 0;
+  border-radius: 1px;
+}
+
+.stage-pip-line.completed { background: #28A464; }
+.stage-pip-line.pending {
+  background: repeating-linear-gradient(90deg, var(--color-text-disabled) 0, var(--color-text-disabled) 2px, transparent 2px, transparent 4px);
+}
+
+/* Mini progress label to the right of the pipeline */
+.stage-pipeline-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: #8F8FA3;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.stage-pipeline-label.done { color: #28A464; }
+.stage-pipeline-label.blocked { color: #C20A29; }
+
+/* ── Resizable Column Handle ──────────────────────── */
+.resize-handle {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 1;
+}
+.resize-handle:hover,
+.resize-handle:active {
+  background: rgba(84, 63, 222, 0.2);
+}
+
+/* ── Column Visibility Menu ──────────────────────── */
+.column-visibility-menu label:hover {
+  background: var(--color-border-divider);
+}
+
+/* ── Sidebar: Advanced Section ────────────────────────── */
+
+/* ── Assignment Rules ──────────────────────────────── */
+
+/* ── Snapshot Staleness ──────────────────────────────── */
+
+/* ── Selected Row Highlight (#5) ─────────────────────── */
+.ant-table-tbody > tr.selected-row > td {
+  background: var(--color-bg-brand) !important;
+  border-color: var(--color-border-brand) !important;
+}
+.ant-table-tbody > tr.selected-row:hover > td {
+  background: var(--color-bg-brand) !important;
+}
+
+/* ── Detail View Native Select (#6) ──────────────────── */
+
+/* ── AI Insights Page ──────────────────────────────── */
+
+/* Breadcrumb */
+
+/* Overview intro */
+
+/* Section labels */
+
+/* Secondary card header row */
+
+/* Insight Cards */
+
+/* Level headers */
+
+/* Next action link */
+
+/* Callout box */
+
+/* Root cause driver rows */
+
+/* Action cards */
+
+/* Confidence badge */
+
+/* Limitation rows */
+
+/* Contributing factors on insight card */
+
+/* Data honesty note */
+
+/* Responsive */
+
+
+/* ── Evidence drawer enhancements ─────────────────────────── */
+@keyframes evidenceSavedFlash {
+  0%   { box-shadow: 0 0 0 2px rgba(40,164,100,0.55); background-color: rgba(40,164,100,0.08); }
+  100% { box-shadow: 0 0 0 2px rgba(40,164,100,0);     background-color: transparent; }
+}
+.evidence-field-flash { animation: evidenceSavedFlash 1.6s ease-out; }
+
+/* ── Scrollbar (Domino thin style) ─────────────────────── */
+.main-content::-webkit-scrollbar { width: 6px; }
+.main-content::-webkit-scrollbar-track { background: transparent; }
+.main-content::-webkit-scrollbar-thumb { background: #D6D6D6; border-radius: 3px; }
+.main-content::-webkit-scrollbar-thumb:hover { background: var(--color-text-disabled); }
+
+/* ── Hide antd table filter "Done" confirm button ────── */
+.ant-table-filter-dropdown-btns .ant-btn-primary {
+  display: none;
+}
+.ant-table-filter-dropdown-btns .ant-btn-link {
+  margin-left: auto;
+}
+
+/* ── Hide antd multi-select "Done" confirm button ────── */
+.ant-select-dropdown .ant-btn-primary {
+  display: none;
+}
+
+/*
+ * domino-overrides.css — Antd CSS overrides for components where Domino's
+ * styled-components produce a VISUALLY DIFFERENT result from antd defaults.
+ *
+ * Include this in every prototype's HTML AFTER the antd CDN stylesheet.
+ * It is stable across prototypes — doesn't change per feature.
+ *
+ * Source of truth: each component's styles.ts in
+ *   example_domino_frontend_code/frontend/packages/base-components/src/
+ *
+ * Token resolution: defaultColorPalette (light theme) from
+ *   core/src/styled/colors.ts + color-palettes.ts
+ *
+ * Last verified: 2026-03-10
+ */
+
+
+/* ==========================================================================
+   SELECT
+   Source: Select/Select.styles.ts + SelectNew.tsx
+   Key diffs: purple focus border (not blue), purple selected-item bg (not blue),
+   hidden checkmark on selected items, taller dropdown items, custom padding.
+   Note: checkmark removal + dropdownStyle are handled in the Select alias props.
+   ========================================================================== */
+
+/* --- Trigger / selector --- */
+
+.ant-select .ant-select-selector {
+  border-radius: 4px !important;    /* radiusSmall = 4px (antd default: 6px) */
+  border-color: #D6D6D6 !important; /* neutralLight600 = palette.borderMedium */
+}
+
+.ant-select .ant-select-selection-placeholder {
+  color: #65657B !important;        /* neutralDark400 = palette.textSecondary */
+}
+
+.ant-select:not(.ant-select-disabled):hover .ant-select-selector {
+  border-color: #543FDE !important; /* purple500 = palette.primary (antd: blue) */
+}
+
+.ant-select-focused:not(.ant-select-disabled) .ant-select-selector {
+  border-color: #543FDE !important; /* purple500 = palette.primary */
+  box-shadow: none !important;      /* Domino removes the focus glow */
+}
+
+/* --- Dropdown items --- */
+
+.ant-select-dropdown .ant-select-item-option {
+  padding: 8px 16px;               /* spacing.xSmall, spacing.small */
+  line-height: 17px;
+  min-height: 28px;
+}
+
+.ant-select-dropdown .ant-select-item-option:hover {
+  background-color: #FAFAFA !important; /* neutralLight100 = palette.bgLight1 */
+}
+
+.ant-select-dropdown .ant-select-item-option:active {
+  background-color: #F7F7F7 !important; /* neutralLight200 = palette.bgLight2 */
+}
+
+.ant-select-dropdown .ant-select-item-option-selected {
+  font-weight: 500 !important;          /* Domino: 500 (antd default: 600) */
+  background-color: #F0EEFC !important; /* purple50 = palette.bgPrimary (antd: blue tint) */
+}
+
+/* Hide the selected-item checkmark (handled via prop, CSS backup) */
+.ant-select-dropdown .ant-select-item-option-selected .ant-select-item-option-state {
+  display: none;
+}
+
+/* --- Group headings --- */
+
+.ant-select-dropdown .ant-select-item-group {
+  font-size: 12px;                  /* fontSizes.tiny */
+  color: #65657B;                   /* palette.textSecondary */
+  padding: 4px 16px;               /* spacing.xXSmall, spacing.small */
+  min-height: 28px;
+  line-height: 20px;
+}
+
+.ant-select-dropdown .ant-select-item-option-grouped {
+  padding-inline-start: 16px;      /* spacing.small (antd default: 24px) */
+}
+
+/* --- Disabled --- */
+
+.ant-select-disabled .ant-select-selector {
+  background-color: #EBEBEB !important; /* palette.bgMedium */
+  color: #65657B !important;            /* palette.textSecondary */
+}
+
+/* --- Multi-select overflow tag --- */
+
+.ant-select .ant-select-selection-overflow-item-rest > .ant-select-selection-item {
+  background-color: transparent;
+  color: #65657B;                   /* palette.textSecondary */
+}
+
+/* --- Dropdown container --- */
+
+.ant-select-dropdown {
+  padding-inline: 0 !important;    /* Domino removes default inline padding */
+}
+
+
+/* ==========================================================================
+   TABLE (DominoTable)
+   Source: DominoTable.styles.ts
+   Key diffs: uppercase headers, shorter header, different bg, taller rows,
+   purple selected-row bg (not blue), purple sort icons (not blue).
+   ========================================================================== */
+
+/* --- Header --- */
+
+.ant-table-thead > tr > th {
+  height: 44px;
+  padding: 8px 16px !important;
+  background-color: #F7F7F7 !important; /* neutralLight200 = palette.bgLight2 */
+  font-weight: 500 !important;          /* fontWeights.medium (antd: 600) */
+  font-size: 14px !important;
+  text-transform: uppercase;
+  color: #65657B !important;            /* palette.textSecondary */
+}
+
+/* --- Body cells --- */
+
+.ant-table-tbody > tr > td {
+  height: 52px;
+  padding: 8px 16px !important;
+}
+
+/* --- Row hover --- */
+
+.ant-table-cell-row-hover {
+  background-color: #F7F7F7 !important; /* palette.bgLight2 */
+}
+
+/* --- Row selected --- */
+
+.ant-table-row-selected > .ant-table-cell {
+  background-color: #F0EEFC !important; /* purple50 = palette.bgPrimary (antd: blue) */
+}
+
+/* --- Sort icons --- */
+
+.ant-table-column-sorter {
+  color: #2E2E38;                       /* palette.textPrimary (antd: light gray) */
+}
+
+.ant-table-column-sorter-up.active,
+.ant-table-column-sorter-down.active {
+  color: #543FDE !important;            /* palette.primary (antd: blue) */
+}
+
+
+/* ==========================================================================
+   BREADCRUMB
+   Source: Breadcrumb/styles.ts + LinkNew default color
+   Key diffs: 12px font (not 14px), purple links (not gray), lighter separator.
+   ========================================================================== */
+
+.ant-breadcrumb {
+  font-size: 12px;                      /* fontSizes.tiny (antd default: 14px) */
+}
+
+.ant-breadcrumb .ant-breadcrumb-separator {
+  color: #D6D6D6;                       /* neutralLight600 = palette.borderMedium */
+}
+
+.ant-breadcrumb a,
+.ant-breadcrumb a:hover {
+  color: #543FDE;                       /* purple500 = palette.primary (antd: gray) */
+}
+
+.ant-breadcrumb a:hover {
+  background-color: transparent;        /* remove antd's hover bg */
+}
+
+
+/* ==========================================================================
+   GLOBAL FOUNDATIONS — ConfigProvider covers most of these, but these are
+   backup/reinforcement for components that antd doesn't fully theme.
+   ========================================================================== */
+
+.ant-input:hover,
+.ant-input:focus,
+.ant-input-focused {
+  border-color: #543FDE !important;     /* palette.primary (antd: blue) */
+  box-shadow: none !important;          /* Domino removes focus glow */
+}
+
+.ant-input-number:hover,
+.ant-input-number-focused {
+  border-color: #543FDE !important;
+  box-shadow: none !important;
+}
+
+/* Collapse panel header alignment */
+.ant-collapse > .ant-collapse-item > .ant-collapse-header {
+  font-weight: 500;
+}
+
+/* Modal structure */
+/* Strip antd's content padding so we control spacing entirely */
+.ant-modal .ant-modal-content {
+  padding: 0 !important;
+}
+.ant-modal .ant-modal-header {
+  border-bottom: 1px solid #E0E0E0;
+  padding: 24px 32px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+.ant-modal .ant-modal-footer {
+  border-top: 1px solid #E0E0E0;
+  padding: 16px 32px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+.ant-modal .ant-modal-body {
+  padding: 0;
+}
+.ant-modal .ant-modal-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2E2E38;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+/* Align close button vertically with header title (header is 24px padding + ~31px title = ~79px total, center ≈ 40px) */
+.ant-modal .ant-modal-close {
+  top: 28px !important;
+  right: 24px !important;
+}
+
+/* ── Responsive header action buttons ───────────────────── */
+.header-actions-full {
+  display: flex;
+  gap: 8px;
+}
+.header-actions-collapsed {
+  display: none;
+}
+@media (max-width: 900px) {
+  .header-actions-full { display: none; }
+  .header-actions-collapsed { display: flex; }
+}
