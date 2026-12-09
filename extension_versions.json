@@ -1,0 +1,13 @@
+{
+  "installDisplayName": "Clinical Reporting Hub",
+  "versionRegistrySchemaVersion": 1,
+  "versions": [
+    {
+      "manifestSchemaVersion": 1,
+      "version": "1.0.0",
+      "releaseTag": "v1.0.0",
+      "minDominoVersion": "6.3.0",
+      "isProvisional": true
+    }
+  ]
+}
